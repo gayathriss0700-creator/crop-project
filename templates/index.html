@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Crop System</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(to right, #4cadaf, #079be0);
+            text-align: center;
+            color: white;
+        }
+        .container {
+            background: white;
+            color: black;
+            padding: 25px;
+            margin: 50px auto;
+            width: 420px;
+            border-radius: 20px;
+        }
+        input, button {
+            width: 90%;
+            padding: 8px;
+            margin: 5px;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #e8f5e9;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>🌾 AI Smart Farming System</h1>
+
+<div class="container">
+
+<form action="/predict" method="post">
+    <input type="text" name="N" placeholder="Nitrogen"><br>
+    <input type="text" name="P" placeholder="Phosphorus"><br>
+    <input type="text" name="K" placeholder="Potassium"><br>
+    <input type="text" name="temperature" placeholder="Temperature"><br>
+    <input type="text" name="humidity" placeholder="Humidity"><br>
+    <input type="text" name="ph" placeholder="pH"><br>
+    <input type="text" name="rainfall" placeholder="Rainfall"><br><br>
+
+    <button type="submit">Predict</button>
+</form>
+
+{% if crop %}
+<div class="result">
+    <h3>🌱 Crop: {{ crop }}</h3>
+    <p>📈 Yield: {{ yield_val }} tons/acre</p>
+    <p>🌿 Fertilizer: {{ fert }}</p>
+    <p>💰 Profit: ₹ {{ profit }}</p>
+
+    <p>🌱 Soil:</p>
+    <ul>
+    {% for s in soil %}
+        <li>{{ s }}</li>
+    {% endfor %}
+    </ul>
+
+    <p>🤖 Model Accuracy: {{ accuracy }}%</p>
+
+    <h3>📊 Crop Suitability</h3>
+    <table border="1" width="100%">
+        <tr>
+            <th>Crop</th>
+            <th>Probability (%)</th>
+        </tr>
+        {% for c, p in suitability %}
+        <tr>
+            <td>{{ c }}</td>
+            <td>{{ p }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <img src="{{ url_for('static', filename='graph.png') }}" width="100%">
+</div>
+{% endif %}
+
+</div>
+
+</body>
+</html>
